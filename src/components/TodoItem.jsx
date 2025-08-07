@@ -1,4 +1,4 @@
-import { Pencil, Trash2, Save } from "lucide-react";
+import { SquarePen, Trash2, Save } from "lucide-react";
 import { useState } from "react";
 
 export default function TodoItem({ todo, onToggle, onDelete, onEdit }) {
@@ -32,10 +32,10 @@ export default function TodoItem({ todo, onToggle, onDelete, onEdit }) {
               setIsEditing(true);
               setEditText(todo.text);
             }}
-            className="text-yellow-500 hover:text-yellow-700"
+            className="text-slate-700 hover:text-yellow-700"
             title="Edit"
           >
-            <Pencil size={18} />
+            <SquarePen size={18} />
           </button>
         )}
 

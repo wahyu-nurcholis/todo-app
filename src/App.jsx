@@ -1,7 +1,17 @@
 import { useState } from "react";
 import TodoItem from "./components/TodoItem";
-import { PlusCircle } from "lucide-react";
+import Stack from "@mui/material/Stack";
+import { createSvgIcon } from "@mui/material/utils";
+import { CirclePlus } from "lucide-react";
 import { Moon, Sun } from "lucide-react";
+
+const PlusIcon = createSvgIcon(
+  // credit: plus icon from https://heroicons.com
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+  </svg>,
+  "Plus"
+);
 
 export default function App() {
   const [todos, setTodos] = useState([]);
@@ -37,15 +47,14 @@ export default function App() {
     <div className=" min-h-screen bg-gray-100 p-4 sm:p-8 max-w-2xl mx-auto">
       <h1 className="text-2xl sm:text-3xl font-bold mb-6 text-center">To-Do List</h1>
       <div className="mb-4 flex gap-2">
-        <input type="text" className="border p-2 flex-1 rounded" placeholder="Tambahkan tugas..." value={input} onChange={(e) => setInput(e.target.value)} />
-        <button className="bg-blue-500 text-white px-4 rounded flex items-center gap-1" onClick={addTodo}>
-          <PlusCircle size={18} />
-          Tambah
+        <input type="text" className="border p-2 flex-1 rounded " placeholder="Tambahkan tugas..." value={input} onChange={(e) => setInput(e.target.value)} />
+        <button onClick={addTodo}>
+          <CirclePlus color="#00a303" />
         </button>
       </div>
 
       <div className="mb-4 flex flex-wrap justify-center gap-2">
-        <button onClick={() => setFilter("all")} className={`px-2 py-1 rounded ${filter === "all" ? "bg-blue-200 font-bold" : "bg-white"}`}>
+        <button onClick={() => setFilter("all")} className={`px-2 py-1 rounded  ${filter === "all" ? "bg-blue-200 font-bold" : "bg-white"}`}>
           Semua
         </button>
         <button onClick={() => setFilter("active")} className={`px-2 py-1 rounded ${filter === "active" ? "bg-blue-200 font-bold" : "bg-white"}`}>
